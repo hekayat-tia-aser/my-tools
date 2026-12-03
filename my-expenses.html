@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مصروفاتي الشخصية</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f1f5f9;color:#1e293b}
+header{background:#1d4ed8;color:#fff;padding:10px 12px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+header h1{font-size:17px;margin:0;flex:1;min-width:130px}
+button,select,input{font:inherit}button{background:#1d4ed8;color:#fff;border:0;border-radius:6px;padding:7px 11px;cursor:pointer}
+header button{background:#1e40af}header button.on{background:#fff;color:#1d4ed8}
+select,input{padding:6px;border:1px solid #cbd5e1;border-radius:5px;width:100%}
+section{display:none;padding:10px 12px;max-width:1000px;margin:auto}section.on{display:block}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:10px}
+.kpi div{background:#fff;border-radius:8px;padding:10px;text-align:center;font-size:13px}.kpi b{display:block;font-size:19px;margin-top:3px}
+.in{color:#15803d}.out{color:#b91c1c}.sv{color:#1d4ed8}
+.box{background:#fff;border-radius:8px;padding:10px;margin-bottom:10px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px;align-items:end}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px;border-bottom:1px solid #e2e8f0;text-align:start}
+td button{background:#dc2626;padding:2px 7px}
+.bar{height:10px;background:#e2e8f0;border-radius:5px;overflow:hidden;margin-top:3px}.bar i{display:block;height:100%;background:#22c55e}
+.bar i.w{background:#f59e0b}.bar i.o{background:#dc2626}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
+#lock{position:fixed;inset:0;background:#1d4ed8;display:none;align-items:center;justify-content:center;z-index:9}#lock div{background:#fff;padding:20px;border-radius:10px;width:min(320px,90vw)}
+.warn{background:#fef3c7;border-radius:6px;padding:6px 10px;margin-bottom:6px;font-size:13px}.warn.r{background:#fee2e2}
+</style></head><body>
+<div id="lock"><div><h3>أدخل كلمة السر</h3><input type="password" id="lp"><br><br><button id="lb">فتح</button> <small id="le" style="color:#b91c1c"></small></div></div>
+<header><h1>مصروفاتي الشخصية</h1><button data-v="dash" class="on">الملخص</button><button data-v="tx">العمليات</button><button data-v="cat">الفئات والحدود</button><button data-v="goal">الأهداف</button><button data-v="data">البيانات</button></header>
+<section id="dash" class="on"><div class="row" style="margin-bottom:8px"><input type="month" id="mon"></div><div id="warns"></div><div class="kpi" id="kpi"></div>
+<div class="charts"><div class="box"><canvas id="c1"></canvas></div><div class="box"><canvas id="c2"></canvas></div></div><div class="box"><h4 style="margin-top:0">الإنفاق مقابل الحد لكل فئة</h4><div id="lim"></div></div></section>
+<section id="tx"><div class="box"><div class="form"><div><label>التاريخ</label><input type="date" id="xd"></div><div><label>النوع</label><select id="xt"><option value="exp">مصروف</option><option value="inc">دخل</option><option value="sav">ادخار</option></select></div>
+<div><label>الفئة / الهدف</label><select id="xc"></select></div><div><label>المبلغ</label><input type="number" id="xa" step="0.01" min="0"></div><div><label>ملاحظة</label><input id="xn"></div><button id="xadd">إضافة</button></div></div>
+<div class="box"><table id="xtab"></table></div></section>
+<section id="cat"><div class="box"><h4 style="margin-top:0">فئات المصروف (الحد الشهري بالجنيه، 0 = بدون حد)</h4><div id="cl"></div><div class="form" style="margin-top:8px"><input id="cn" placeholder="فئة جديدة"><input id="cm" type="number" placeholder="الحد"><button id="cadd">إضافة فئة</button></div></div>
+<div class="box"><h4 style="margin-top:0">فئات الدخل</h4><div id="il"></div><div class="form" style="margin-top:8px"><input id="in_" placeholder="مصدر دخل جديد"><button id="iadd">إضافة</button></div></div></section>
+<section id="goal"><div class="box"><div class="form"><input id="gn" placeholder="اسم الهدف"><input id="gt" type="number" placeholder="المبلغ المستهدف"><button id="gadd">إضافة هدف</button></div></div><div id="gl"></div>
+<small>لإضافة مبلغ لهدف: سجّل عملية من نوع "ادخار" واختر الهدف.</small></section>
+<section id="data"><div class="box"><h4 style="margin-top:0">استيراد / تصدير</h4><div class="row"><button id="ex1">تصدير Excel</button><button id="ex2">تصدير CSV</button><button id="ex3">نسخة احتياطية JSON</button></div><br>
+<div class="row"><div>استيراد عمليات (Excel / CSV بأعمدة: التاريخ، النوع، الفئة، المبلغ، ملاحظة)<input type="file" id="imp" accept=".xlsx,.xls,.csv"></div><div>استعادة نسخة JSON<input type="file" id="imj" accept=".json"></div></div><div id="im"></div></div>
+<div class="box"><h4 style="margin-top:0">الحماية</h4><p style="font-size:13px">بياناتك تبقى على جهازك فقط. يمكنك تشفيرها بكلمة سر (AES-256). لو نسيت كلمة السر لا يمكن استرجاع البيانات، فاحتفظ بنسخة احتياطية.</p>
+<div class="row"><input type="password" id="pw" placeholder="كلمة سر جديدة"><button id="pset">تفعيل التشفير</button><button id="poff" style="background:#64748b">إلغاء التشفير</button></div><div id="pm"></div>
+<br><button id="wipe" style="background:#dc2626">مسح كل البيانات</button></div></section>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.js"></script><script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),TY={exp:'مصروف',inc:'دخل',sav:'ادخار'},fmt=n=>Number(n||0).toLocaleString('en',{maximumFractionDigits:2})+' ج';
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const defD=()=>({tx:[],cats:[{n:'طعام وشراب',l:0},{n:'مواصلات',l:0},{n:'فواتير',l:0},{n:'بيت',l:0},{n:'صحة',l:0},{n:'تسوق',l:0},{n:'ترفيه',l:0},{n:'أخرى',l:0}],inc:['راتب','دخل إضافي'],goals:[],seq:1});
+let D=defD(),KEY=null,SALT=null,charts=[],view='dash';
+const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))),ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function key(pw,salt){const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:200000,hash:'SHA-256'},m,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function save(){if(KEY){const iv=crypto.getRandomValues(new Uint8Array(12));const c=await crypto.subtle.encrypt({name:'AES-GCM',iv},KEY,new TextEncoder().encode(JSON.stringify(D)));
+ localStorage.setItem('fin_enc',JSON.stringify({s:b64(SALT),iv:b64(iv),d:b64(c)}));localStorage.removeItem('fin_data')}else{localStorage.setItem('fin_data',JSON.stringify(D));localStorage.removeItem('fin_enc')}}
+async function init(){const e=localStorage.getItem('fin_enc');if(e){$('#lock').style.display='flex';const o=JSON.parse(e);
+ const go=async()=>{try{SALT=ub(o.s);const k=await key($('#lp').value,SALT);const p=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(o.iv)},k,ub(o.d));D=JSON.parse(new TextDecoder().decode(p));KEY=k;$('#lock').style.display='none';start()}catch(x){$('#le').textContent='كلمة السر غير صحيحة'}};
+ $('#lb').onclick=go;$('#lp').onkeydown=ev=>{if(ev.key=='Enter')go()}}else{const d=localStorage.getItem('fin_data');if(d)D=JSON.parse(d);start()}}
+const ym=d=>d.slice(0,7),sum=a=>a.reduce((s,t)=>s+t.a,0);
+const mon=()=>$('#mon').value;
+function dash(){charts.forEach(c=>c.destroy());charts=[];const m=mon(),T=D.tx.filter(t=>ym(t.d)==m),inc=sum(T.filter(t=>t.t=='inc')),exp=sum(T.filter(t=>t.t=='exp')),sv=sum(T.filter(t=>t.t=='sav'));
+ $('#kpi').innerHTML=`<div>الدخل<b class="in">${fmt(inc)}</b></div><div>المصروف<b class="out">${fmt(exp)}</b></div><div>الادخار<b class="sv">${fmt(sv)}</b></div><div>المتبقي<b>${fmt(inc-exp-sv)}</b></div><div>نسبة الادخار<b>${inc?Math.round(sv/inc*100):0}%</b></div>`;
+ const by=D.cats.map(c=>({n:c.n,l:c.l,v:sum(T.filter(t=>t.t=='exp'&&t.c==c.n))}));const other=sum(T.filter(t=>t.t=='exp'&&!D.cats.some(c=>c.n==t.c)));if(other)by.push({n:'غير مصنف',l:0,v:other});
+ $('#warns').innerHTML=by.filter(x=>x.l&&x.v>=x.l*.8).map(x=>`<div class="warn ${x.v>x.l?'r':''}">${x.v>x.l?'تجاوزت':'اقتربت من'} حد "${esc(x.n)}": ${fmt(x.v)} من ${fmt(x.l)}</div>`).join('');
+ $('#lim').innerHTML=by.filter(x=>x.v||x.l).map(x=>{const p=x.l?x.v/x.l*100:0;return `<div style="margin-bottom:8px">${esc(x.n)}: ${fmt(x.v)}${x.l?' / '+fmt(x.l):''}<div class="bar"><i class="${p>100?'o':p>=80?'w':''}" style="width:${x.l?Math.min(p,100):0}%"></i></div></div>`}).join('')||'لا توجد بيانات لهذا الشهر';
+ const pal=['#2563eb','#dc2626','#16a34a','#f59e0b','#7c3aed','#0891b2','#db2777','#64748b','#84cc16'];
+ charts.push(new Chart($('#c1'),{type:'doughnut',data:{labels:by.filter(x=>x.v).map(x=>x.n),datasets:[{data:by.filter(x=>x.v).map(x=>x.v),backgroundColor:pal}]},options:{plugins:{title:{display:true,text:'المصروف حسب الفئة'}}}}));
+ const ms=[...new Set(D.tx.map(t=>ym(t.d)).concat([m]))].sort().slice(-6);const g=t=>ms.map(x=>sum(D.tx.filter(y=>ym(y.d)==x&&y.t==t)));
+ charts.push(new Chart($('#c2'),{type:'bar',data:{labels:ms,datasets:[{label:'دخل',data:g('inc'),backgroundColor:'#16a34a'},{label:'مصروف',data:g('exp'),backgroundColor:'#dc2626'},{label:'ادخار',data:g('sav'),backgroundColor:'#2563eb'}]},options:{plugins:{title:{display:true,text:'آخر 6 شهور'}}}}))}
+function fillXc(){const t=$('#xt').value;$('#xc').innerHTML=(t=='exp'?D.cats.map(c=>c.n):t=='inc'?D.inc:D.goals.map(g=>g.n).concat(['ادخار عام'])).map(x=>`<option>${esc(x)}</option>`).join('')}
+function tx(){$('#xtab').innerHTML='<tr><th>التاريخ</th><th>النوع</th><th>الفئة</th><th>المبلغ</th><th>ملاحظة</th><th></th></tr>'+[...D.tx].sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id).slice(0,300).map(t=>`<tr><td>${t.d}</td><td class="${t.t}">${TY[t.t]}</td><td>${esc(t.c)}</td><td>${fmt(t.a)}</td><td>${esc(t.n)}</td><td><button data-d="${t.id}">✕</button></td></tr>`).join('')}
+function cat(){$('#cl').innerHTML=D.cats.map((c,i)=>`<div class="row" style="margin-bottom:5px"><span>${esc(c.n)}</span><input type="number" value="${c.l}" data-l="${i}"><button data-dc="${i}" style="flex:0;background:#dc2626">✕</button></div>`).join('');
+ $('#il').innerHTML=D.inc.map((c,i)=>`<div class="row" style="margin-bottom:5px"><span>${esc(c)}</span><button data-di="${i}" style="flex:0;background:#dc2626">✕</button></div>`).join('')}
+function goal(){$('#gl').innerHTML=D.goals.map((g,i)=>{const s=sum(D.tx.filter(t=>t.t=='sav'&&t.c==g.n)),p=Math.min(100,s/g.t*100);return `<div class="box"><b>${esc(g.n)}</b> <button data-dg="${i}" style="background:#dc2626;float:left">✕</button><div>${fmt(s)} من ${fmt(g.t)} (${Math.round(p)}%)</div><div class="bar"><i style="width:${p}%"></i></div></div>`}).join('')}
+function render(){fillXc();({dash,tx,cat,goal,data(){}})[view]()}
+function start(){$('#mon').value=new Date().toISOString().slice(0,7);$('#xd').value=new Date().toISOString().slice(0,10);render()}
+document.querySelectorAll('header [data-v]').forEach(b=>b.onclick=()=>{view=b.dataset.v;document.querySelectorAll('header [data-v]').forEach(x=>x.classList.toggle('on',x==b));document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==view));render()});
+$('#mon').onchange=render;$('#xt').onchange=fillXc;
+$('#xadd').onclick=()=>{const a=+$('#xa').value;if(!(a>0)||!$('#xd').value)return alert('اكتب المبلغ والتاريخ');D.tx.push({id:D.seq++,d:$('#xd').value,t:$('#xt').value,c:$('#xc').value,a,n:$('#xn').value});$('#xa').value='';$('#xn').value='';save();render()};
+document.addEventListener('click',e=>{const x=e.target.dataset;if(x.d){D.tx=D.tx.filter(t=>t.id!=x.d)}else if(x.dc!==undefined){D.cats.splice(+x.dc,1)}else if(x.di!==undefined){D.inc.splice(+x.di,1)}else if(x.dg!==undefined){D.goals.splice(+x.dg,1)}else return;save();render()});
+document.addEventListener('change',e=>{if(e.target.dataset.l!==undefined){D.cats[+e.target.dataset.l].l=+e.target.value;save()}});
+$('#cadd').onclick=()=>{if($('#cn').value){D.cats.push({n:$('#cn').value,l:+$('#cm').value||0});$('#cn').value=$('#cm').value='';save();render()}};
+$('#iadd').onclick=()=>{if($('#in_').value){D.inc.push($('#in_').value);$('#in_').value='';save();render()}};
+$('#gadd').onclick=()=>{if($('#gn').value&&+$('#gt').value>0){D.goals.push({n:$('#gn').value,t:+$('#gt').value});$('#gn').value=$('#gt').value='';save();render()}};
+const rows=()=>D.tx.map(t=>({'التاريخ':t.d,'النوع':TY[t.t],'الفئة':t.c,'المبلغ':t.a,'ملاحظة':t.n}));
+const dl=(n,b)=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click()};
+$('#ex1').onclick=()=>{const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows()),'Transactions');XLSX.writeFile(wb,'expenses.xlsx')};
+$('#ex2').onclick=()=>dl('expenses.csv',new Blob(['\ufeff'+XLSX.utils.sheet_to_csv(XLSX.utils.json_to_sheet(rows()))],{type:'text/csv'}));
+$('#ex3').onclick=()=>dl('expenses-backup.json',new Blob([JSON.stringify(D)],{type:'application/json'}));
+const inv={};Object.entries(TY).forEach(([k,v])=>inv[v]=k);Object.assign(inv,{exp:'exp',inc:'inc',sav:'sav'});
+$('#imp').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const wb=/\.csv$/i.test(f.name)?XLSX.read(await f.text(),{type:'string',cellDates:true}):XLSX.read(await f.arrayBuffer(),{cellDates:true});const r=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]);let ok=0,bad=0;
+ for(const x of r){let d=x['التاريخ']||x.date||x.Date,t=inv[String(x['النوع']||x.type||x.Type||'').trim()],a=+(x['المبلغ']||x.amount||x.Amount);if(d instanceof Date)d=new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);else d=String(d||'').slice(0,10);
+  if(!/^\d{4}-\d\d-\d\d$/.test(d)||!t||!(a>0)){bad++;continue}const c=x['الفئة']||x.category||x.Category||'أخرى';if(t=='exp'&&!D.cats.some(k=>k.n==c))D.cats.push({n:c,l:0});D.tx.push({id:D.seq++,d,t,c,a,n:x['ملاحظة']||x.note||x.Note||''});ok++}
+ save();$('#im').textContent=`تم استيراد ${ok} عملية${bad?'، وتم تخطي '+bad+' صف غير صالح (التاريخ بصيغة 2026-12-31، النوع: مصروف/دخل/ادخار)':''}`;render()}catch(x){$('#im').textContent='ملف غير صالح'}};
+$('#imj').onchange=e=>e.target.files[0].text().then(x=>{const j=JSON.parse(x);if(j.tx&&j.cats){D=j;save();render();$('#im').textContent='تمت الاستعادة'}});
+$('#pset').onclick=async()=>{if($('#pw').value.length<4)return $('#pm').textContent='كلمة السر قصيرة';SALT=crypto.getRandomValues(new Uint8Array(16));KEY=await key($('#pw').value,SALT);await save();$('#pw').value='';$('#pm').textContent='تم تفعيل التشفير'};
+$('#poff').onclick=async()=>{KEY=null;await save();$('#pm').textContent='أُلغي التشفير'};
+$('#wipe').onclick=()=>{if(confirm('مسح كل البيانات نهائياً؟')){localStorage.removeItem('fin_data');localStorage.removeItem('fin_enc');D=defD();KEY=null;render()}};
+init();
+</script></body></html>
