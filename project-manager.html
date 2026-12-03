@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إدارة المشاريع والمهام</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f1f5f9;color:#1e293b}
+header{background:#0f766e;color:#fff;padding:10px 12px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+header h1{font-size:17px;margin:0;flex:1;min-width:140px}
+button,select,input,textarea{font:inherit}
+button{background:#0f766e;color:#fff;border:0;border-radius:6px;padding:7px 11px;cursor:pointer}
+header button{background:#115e59}header button.on{background:#fff;color:#0f766e}
+.bar{display:flex;gap:6px;padding:8px 12px;flex-wrap:wrap;align-items:center}
+select,input,textarea{padding:6px;border:1px solid #cbd5e1;border-radius:5px;width:100%}
+.bar select,.bar input{width:auto}
+#board{display:none;gap:10px;padding:0 12px 12px;overflow-x:auto;align-items:flex-start}
+.col{background:#e2e8f0;border-radius:8px;min-width:250px;flex:1;padding:8px}
+.col h3{margin:0 0 8px;font-size:15px;display:flex;justify-content:space-between}
+.list{min-height:60px}
+.card{background:#fff;border-radius:6px;padding:8px;margin-bottom:8px;box-shadow:0 1px 2px #0002;border-inline-start:5px solid #94a3b8;cursor:grab}
+.card.high{border-color:#dc2626}.card.med{border-color:#f59e0b}.card.low{border-color:#22c55e}
+.card b{display:block}.meta{font-size:12px;color:#64748b;margin-top:3px}
+.prog{height:6px;background:#e2e8f0;border-radius:3px;margin-top:5px}.prog i{display:block;height:100%;background:#0f766e;border-radius:3px}
+.view{display:none;padding:0 12px 14px}.view.on{display:block}
+#board.on{display:flex}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.cal div{background:#fff;min-height:70px;padding:3px;font-size:11px;border-radius:4px;overflow:hidden}
+.cal .h{min-height:0;background:#cbd5e1;text-align:center;font-weight:bold}.cal .t{border:2px solid #0f766e}
+.cal span.ev{display:block;background:#ccfbf1;margin-top:2px;padding:1px 3px;border-radius:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal span.ev.high{background:#fecaca}.cal span.ev.med{background:#fde68a}
+.rep{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.box{background:#fff;border-radius:8px;padding:10px}
+.kpi{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.kpi div{background:#fff;border-radius:8px;padding:10px 16px;text-align:center}.kpi b{display:block;font-size:22px;color:#0f766e}
+dialog{border:0;border-radius:10px;padding:14px;width:min(420px,94vw)}dialog::backdrop{background:#0006}
+dialog label{display:block;font-size:13px;margin-top:6px;color:#475569}
+.late{color:#dc2626;font-weight:bold}
+</style></head><body>
+<header><h1>إدارة المشاريع والمهام</h1>
+<button data-v="board" class="on">لوحة Kanban</button><button data-v="cal">التقويم</button><button data-v="rep">التقارير</button>
+<button id="exp">تصدير ▾</button></header>
+<div class="bar"><select id="proj"></select><button id="np">+ مشروع</button><button id="dp" style="background:#dc2626">حذف المشروع</button>
+<input id="q" placeholder="بحث..."><select id="fp"><option value="">كل الأولويات</option><option value="high">عالية</option><option value="med">متوسطة</option><option value="low">منخفضة</option></select>
+<button id="nt">+ مهمة جديدة</button></div>
+<div id="board" class="view on"></div>
+<div id="cal" class="view"><div style="display:flex;gap:8px;align-items:center;margin-bottom:8px"><button id="pm">◀</button><b id="cm"></b><button id="nm">▶</button></div><div class="cal" id="calg"></div></div>
+<div id="rep" class="view"></div>
+<dialog id="dlg"><form method="dialog" id="f">
+<label>العنوان</label><input id="tt" required><label>الوصف</label><textarea id="td"></textarea>
+<label>الحالة</label><select id="ts"><option value="todo">للتنفيذ</option><option value="doing">جاري</option><option value="done">تم</option></select>
+<label>الأولوية</label><select id="tp"><option value="high">عالية</option><option value="med">متوسطة</option><option value="low">منخفضة</option></select>
+<label>تاريخ التسليم</label><input type="date" id="tdue"><label>نسبة الإنجاز <span id="pv"></span>%</label><input type="range" id="tpr" min="0" max="100" step="5">
+<div style="display:flex;gap:6px;margin-top:10px"><button value="ok">حفظ</button><button type="button" id="tdel" style="background:#dc2626">حذف</button><button type="button" id="tcl" style="background:#64748b">إلغاء</button></div></form></dialog>
+<dialog id="xd"><div style="display:grid;gap:8px"><button id="xj">JSON (نسخة احتياطية)</button><button id="xc">CSV</button><button id="xx">Excel (XLSX)</button><button onclick="document.getElementById('imp').click()" style="background:#475569">استيراد JSON</button><button onclick="xd.close()" style="background:#64748b">إغلاق</button></div></dialog>
+<input type="file" id="imp" accept=".json" hidden>
+<script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.3/Sortable.min.js"></script><script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.js"></script><script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),ST={todo:'للتنفيذ',doing:'جاري',done:'تم'},PR={high:'عالية',med:'متوسطة',low:'منخفضة'};
+let D=JSON.parse(localStorage.getItem('pm_data')||'null')||{projects:[{id:1,name:'مشروعي الأول'}],tasks:[],cur:1,seq:2};
+const save=()=>localStorage.setItem('pm_data',JSON.stringify(D));
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let view='board',editing=null,calDate=new Date(),charts=[];
+const today=()=>new Date().toISOString().slice(0,10);
+const visible=()=>{const q=$('#q').value.trim(),p=$('#fp').value;return D.tasks.filter(t=>t.pid==D.cur&&(!p||t.pr==p)&&(!q||(t.title+t.desc).includes(q)))};
+function renderProj(){$('#proj').innerHTML=D.projects.map(p=>`<option value="${p.id}" ${p.id==D.cur?'selected':''}>${esc(p.name)}</option>`).join('')}
+function card(t){const late=t.due&&t.due<today()&&t.st!='done';return `<div class="card ${t.pr}" data-id="${t.id}"><b>${esc(t.title)}</b><div class="meta">${PR[t.pr]}${t.due?` · <span class="${late?'late':''}">${t.due}</span>`:''}</div><div class="prog"><i style="width:${t.prog}%"></i></div></div>`}
+function renderBoard(){const v=visible();$('#board').innerHTML=Object.keys(ST).map(s=>`<div class="col"><h3>${ST[s]}<span>${v.filter(t=>t.st==s).length}</span></h3><div class="list" data-s="${s}">${v.filter(t=>t.st==s).map(card).join('')}</div></div>`).join('');
+ document.querySelectorAll('.list').forEach(l=>new Sortable(l,{group:'k',animation:120,delay:150,delayOnTouchOnly:true,onEnd:e=>{
+  const t=D.tasks.find(x=>x.id==e.item.dataset.id);t.st=e.to.dataset.s;if(t.st=='done')t.prog=100;save();renderAll()}}));
+ document.querySelectorAll('.card').forEach(c=>c.onclick=()=>openT(+c.dataset.id))}
+function renderCal(){const y=calDate.getFullYear(),m=calDate.getMonth();$('#cm').textContent=calDate.toLocaleDateString('ar-EG',{month:'long',year:'numeric'});
+ const first=new Date(y,m,1),n=new Date(y,m+1,0).getDate(),off=(first.getDay()+1)%7;let h=['سبت','أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة'].map(d=>`<div class="h">${d}</div>`).join('')+'<div style="background:none"></div>'.repeat(off);
+ const v=visible();for(let d=1;d<=n;d++){const ds=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+  h+=`<div class="${ds==today()?'t':''}">${d}${v.filter(t=>t.due==ds).map(t=>`<span class="ev ${t.pr}" data-id="${t.id}">${esc(t.title)}</span>`).join('')}</div>`}
+ $('#calg').innerHTML=h;document.querySelectorAll('.ev').forEach(e=>e.onclick=()=>openT(+e.dataset.id))}
+function renderRep(){charts.forEach(c=>c.destroy());charts=[];const v=visible(),done=v.filter(t=>t.st=='done').length,late=v.filter(t=>t.due&&t.due<today()&&t.st!='done').length;
+ const avg=v.length?Math.round(v.reduce((a,t)=>a+t.prog,0)/v.length):0;
+ $('#rep').innerHTML=`<div class="kpi"><div><b>${v.length}</b>المهام</div><div><b>${done}</b>مكتملة</div><div><b>${late}</b>متأخرة</div><div><b>${avg}%</b>متوسط الإنجاز</div></div>
+ <div class="rep"><div class="box"><canvas id="c1"></canvas></div><div class="box"><canvas id="c2"></canvas></div><div class="box"><canvas id="c3"></canvas></div></div>`;
+ const cnt=(k,keys)=>keys.map(x=>v.filter(t=>t[k]==x).length);
+ charts.push(new Chart($('#c1'),{type:'doughnut',data:{labels:Object.values(ST),datasets:[{data:cnt('st',Object.keys(ST)),backgroundColor:['#94a3b8','#f59e0b','#0f766e']}]},options:{plugins:{title:{display:true,text:'حسب الحالة'}}}}));
+ charts.push(new Chart($('#c2'),{type:'bar',data:{labels:Object.values(PR),datasets:[{label:'عدد المهام',data:cnt('pr',Object.keys(PR)),backgroundColor:['#dc2626','#f59e0b','#22c55e']}]},options:{plugins:{title:{display:true,text:'حسب الأولوية'}}}}));
+ charts.push(new Chart($('#c3'),{type:'bar',data:{labels:D.projects.map(p=>p.name),datasets:[{label:'متوسط الإنجاز %',data:D.projects.map(p=>{const a=D.tasks.filter(t=>t.pid==p.id);return a.length?Math.round(a.reduce((s,t)=>s+t.prog,0)/a.length):0}),backgroundColor:'#0f766e'}]},options:{scales:{y:{max:100}},plugins:{title:{display:true,text:'الإنجاز لكل مشروع'}}}}))}
+function renderAll(){renderProj();({board:renderBoard,cal:renderCal,rep:renderRep})[view]()}
+function openT(id){editing=id;const t=id?D.tasks.find(x=>x.id==id):{title:'',desc:'',st:'todo',pr:'med',due:'',prog:0};
+ $('#tt').value=t.title;$('#td').value=t.desc;$('#ts').value=t.st;$('#tp').value=t.pr;$('#tdue').value=t.due;$('#tpr').value=t.prog;$('#pv').textContent=t.prog;$('#tdel').style.display=id?'':'none';$('#dlg').showModal()}
+$('#tpr').oninput=e=>$('#pv').textContent=e.target.value;
+$('#f').onsubmit=()=>{const o={title:$('#tt').value,desc:$('#td').value,st:$('#ts').value,pr:$('#tp').value,due:$('#tdue').value,prog:+$('#tpr').value};if(o.st=='done')o.prog=100;
+ if(editing)Object.assign(D.tasks.find(x=>x.id==editing),o);else D.tasks.push({id:D.seq++,pid:D.cur,...o});save();renderAll()};
+$('#tdel').onclick=()=>{D.tasks=D.tasks.filter(x=>x.id!=editing);save();$('#dlg').close();renderAll()};$('#tcl').onclick=()=>$('#dlg').close();
+$('#nt').onclick=()=>openT(0);
+$('#np').onclick=()=>{const n=prompt('اسم المشروع');if(n){const id=D.seq++;D.projects.push({id,name:n});D.cur=id;save();renderAll()}};
+$('#dp').onclick=()=>{if(D.projects.length>1&&confirm('حذف المشروع ومهامه؟')){D.tasks=D.tasks.filter(t=>t.pid!=D.cur);D.projects=D.projects.filter(p=>p.id!=D.cur);D.cur=D.projects[0].id;save();renderAll()}};
+$('#proj').onchange=e=>{D.cur=+e.target.value;save();renderAll()};$('#q').oninput=$('#fp').onchange=renderAll;
+document.querySelectorAll('header [data-v]').forEach(b=>b.onclick=()=>{view=b.dataset.v;document.querySelectorAll('header [data-v]').forEach(x=>x.classList.toggle('on',x==b));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==view));renderAll()});
+$('#pm').onclick=()=>{calDate.setMonth(calDate.getMonth()-1);renderCal()};$('#nm').onclick=()=>{calDate.setMonth(calDate.getMonth()+1);renderCal()};
+$('#exp').onclick=()=>$('#xd').showModal();
+const dl=(name,blob)=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click()};
+const rows=()=>D.tasks.map(t=>({'المشروع':D.projects.find(p=>p.id==t.pid)?.name,'المهمة':t.title,'الوصف':t.desc,'الحالة':ST[t.st],'الأولوية':PR[t.pr],'التسليم':t.due,'الإنجاز %':t.prog}));
+$('#xj').onclick=()=>dl('projects-backup.json',new Blob([JSON.stringify(D)],{type:'application/json'}));
+$('#xx').onclick=()=>{const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows()),'Tasks');XLSX.writeFile(wb,'tasks.xlsx')};
+$('#xc').onclick=()=>dl('tasks.csv',new Blob(['\ufeff'+XLSX.utils.sheet_to_csv(XLSX.utils.json_to_sheet(rows()))],{type:'text/csv'}));
+$('#imp').onchange=e=>e.target.files[0].text().then(x=>{const j=JSON.parse(x);if(j.projects&&j.tasks){D=j;save();$('#xd').close();renderAll()}else alert('ملف غير صالح')});
+renderAll();
+</script></body></html>
