@@ -1,10 +1,265 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>أدواتي</title>
-<style>body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f1f5f9;color:#1e293b}header{background:#0f172a;color:#fff;padding:18px;text-align:center}h1{margin:0;font-size:22px}
-main{max-width:560px;margin:auto;padding:14px;display:grid;gap:12px}a{display:block;background:#fff;border-radius:12px;padding:16px;text-decoration:none;color:inherit;box-shadow:0 1px 4px #0002;border-inline-start:6px solid var(--c)}
-a b{font-size:18px;display:block;margin-bottom:4px}a span{font-size:13px;color:#64748b}small{display:block;text-align:center;color:#64748b;padding:10px}</style></head><body>
-<header><h1>أدواتي</h1></header><main>
-<a style="--c:#1f4e79" href="cv-builder.html"><b>منشئ السيرة الذاتية</b><span>عربي وإنجليزي، قوالب ATS، معاينة مباشرة، حفظ PDF</span></a>
-<a style="--c:#0f766e" href="project-manager.html"><b>إدارة المشاريع والمهام</b><span>Kanban، تقويم، أولويات، تقارير، تصدير</span></a>
-<a style="--c:#b91c1c" href="pdf-tools.html"><b>أدوات PDF</b><span>دمج، تقسيم، ترتيب، تدوير، صور إلى PDF</span></a>
-<a style="--c:#1d4ed8" href="my-expenses.html"><b>مصروفاتي الشخصية</b><span>دخل ومصروف وادخار، حدود، أهداف، Excel/CSV</span></a>
-<small>كل المعالجة داخل متصفحك. بياناتك محفوظة على جهازك فقط.</small></main></body></html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أدواتي — أربع أدوات مجانية تعمل في متصفحك</title>
+<meta name="description" content="أدواتي: منشئ سيرة ذاتية، إدارة مشاريع، أدوات PDF، ومصروفات شخصية. مجانية بدون حساب، تعمل في المتصفح، ويمكن تنزيلها للعمل بدون إنترنت.">
+<meta name="theme-color" content="#0b1f3a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1f3a'/%3E%3Cpath d='M20 42l8-20 8 20M23 36h10M40 22v20' stroke='%23fff' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --navy:#0b1f3a; --navy2:#123b63; --ink:#111827; --muted:#5b6675; --line:#e3e8ef;
+  --bg:#f5f7fa; --card:#fff; --radius:18px;
+  --cv:#1f4e79; --pm:#0f766e; --pdf:#b91c1c; --exp:#1d4ed8;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic",Tahoma,Arial,sans-serif;
+  line-height:1.7;-webkit-text-size-adjust:100%}
+img,svg{max-width:100%}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+
+/* header */
+header.site{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;gap:14px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;text-decoration:none;letter-spacing:.2px}
+.brand .mark{width:32px;height:32px;border-radius:9px;background:linear-gradient(150deg,var(--navy),var(--navy2));display:grid;place-items:center;flex:0 0 auto}
+.brand .mark svg{width:20px;height:20px}
+header.site nav{margin-inline-start:auto;display:flex;gap:18px;font-size:14px}
+header.site nav a{text-decoration:none;color:var(--muted);padding:6px 0}
+header.site nav a:hover{color:var(--navy)}
+@media(max-width:720px){header.site nav{display:none}}
+
+/* hero */
+.hero{margin-top:18px}
+.hero-inner{position:relative;overflow:hidden;border-radius:26px;padding:clamp(28px,5vw,58px);color:#fff;
+  background:radial-gradient(120% 120% at 100% 0%,#1b4f86 0%,var(--navy2) 35%,var(--navy) 100%)}
+.hero-inner:after{content:"";position:absolute;inset:auto -60px -120px auto;width:320px;height:320px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.14),transparent 65%)}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.22);padding:5px 12px;border-radius:999px;margin-bottom:16px}
+.hero h1{margin:0 0 14px;font-size:clamp(26px,4.6vw,44px);line-height:1.35;letter-spacing:-.2px}
+.hero p.lead{margin:0;max-width:60ch;font-size:clamp(15px,2.1vw,18px);color:#dbe6f3}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:600;
+  text-decoration:none;border-radius:12px;padding:12px 20px;border:1px solid transparent;cursor:pointer;transition:.18s}
+.btn.primary{background:#fff;color:var(--navy)}
+.btn.primary:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.btn.ghost{border-color:rgba(255,255,255,.4);color:#fff}
+.btn.ghost:hover{background:rgba(255,255,255,.1)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:26px;padding:0;list-style:none;font-size:13.5px;color:#c9d8ea}
+.facts li{display:flex;align-items:center;gap:7px}
+.facts svg{width:16px;height:16px;flex:0 0 auto;opacity:.9}
+
+/* sections */
+section{padding:clamp(34px,5vw,56px) 0 0}
+.sec-head{max-width:62ch;margin-bottom:22px}
+.sec-head h2{margin:0 0 8px;font-size:clamp(21px,3vw,28px)}
+.sec-head p{margin:0;color:var(--muted);font-size:15px}
+
+/* tool cards */
+.tools{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(max-width:820px){.tools{grid-template-columns:1fr}}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;
+  transition:.18s;position:relative;overflow:hidden}
+.tool:before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:4px;background:var(--c)}
+.tool:hover{box-shadow:0 10px 28px rgba(15,32,58,.08);transform:translateY(-2px)}
+.tool .top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.tool .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 12%,#fff);flex:0 0 auto}
+.tool .ic svg{width:22px;height:22px;stroke:var(--c);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tool h3{margin:0;font-size:18px}
+.tool .tag{display:block;font-size:12.5px;color:var(--muted);font-weight:400;margin-top:1px}
+.tool p{margin:0 0 14px;font-size:14.5px;color:#374151}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px;padding:0;list-style:none}
+.chips li{font-size:12.5px;color:#3f4b5b;background:#f1f4f8;border:1px solid #e6ebf1;border-radius:999px;padding:3px 10px}
+.tool .actions{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn.solid{background:var(--c);color:#fff}
+.btn.solid:hover{filter:brightness(1.08)}
+.btn.outline{border-color:#cfd8e3;color:#243447;background:#fff}
+.btn.outline:hover{border-color:var(--c);color:var(--c)}
+.btn.sm{padding:9px 15px;font-size:14px;border-radius:10px}
+.file-size{font-size:12px;color:var(--muted);width:100%;margin-top:2px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;counter-reset:s}
+@media(max-width:820px){.steps{grid-template-columns:1fr}}
+.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px}
+.step .n{width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;
+  font-size:14px;font-weight:700;margin-bottom:10px}
+.step h3{margin:0 0 6px;font-size:16px}
+.step p{margin:0;font-size:14px;color:var(--muted)}
+
+/* privacy + faq */
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:clamp(20px,3vw,30px)}
+.panel h2{margin:0 0 10px;font-size:clamp(20px,2.6vw,24px)}
+.panel p{margin:0 0 10px;font-size:14.5px;color:#374151}
+.panel ul{margin:0;padding-inline-start:20px;font-size:14.5px;color:#374151}
+.panel li{margin-bottom:6px}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:600;font-size:15px;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+details summary::-webkit-details-marker{display:none}
+details summary:after{content:"+";font-size:20px;color:var(--muted);line-height:1}
+details[open] summary:after{content:"–"}
+details p{margin:10px 0 0;font-size:14.5px;color:#374151}
+
+footer{margin-top:clamp(34px,5vw,56px);border-top:1px solid var(--line);background:#fff}
+footer .wrap{padding:22px 18px 34px;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;font-size:13.5px;color:var(--muted)}
+footer strong{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L12 5l6 13"/><path d="M8.4 14h7.2"/></svg></span>
+      أدواتي
+    </a>
+    <nav>
+      <a href="#tools">الأدوات</a>
+      <a href="#guides">الشروحات</a><a href="#how">كيف تستخدمها</a>
+      <a href="#privacy">الخصوصية</a>
+      <a href="#faq">أسئلة</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <div class="hero-inner">
+      <span class="eyebrow">مجانًا بالكامل · بدون حساب</span>
+      <h1>أربع أدوات عملية، تعمل في متصفحك،<br>وتنزّلها لتشتغل بدون إنترنت</h1>
+      <p class="lead">سيرة ذاتية احترافية، إدارة مشاريع ومهام، أدوات PDF، ومصروفاتك الشخصية. تفتح الأداة وتستخدمها فورًا، أو تنزّل نسخة كاملة تعمل على جهازك بدون شبكة.</p>
+      <div class="cta">
+        <a class="btn primary" href="#tools">استعرض الأدوات</a>
+        <a class="btn ghost" href="#tools">نزّل نسخة تعمل بدون إنترنت</a>
+      </div>
+      <ul class="facts">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>بدون تسجيل ولا اشتراك</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>بياناتك تبقى على جهازك</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>نسخة كاملة تعمل بدون نت</li>
+      </ul>
+    </div>
+  </div>
+
+  <section id="tools">
+    <div class="sec-head">
+      <h2>الأدوات</h2>
+      <p>كل أداة صفحة مستقلة. اضغط «افتح الأداة» للاستخدام المباشر، أو «نزّل النسخة الكاملة» لتحصل على ملف واحد يعمل على جهازك بدون إنترنت.</p>
+    </div>
+    <div class="tools">
+
+      <article class="tool" style="--c:var(--cv)">
+        <div class="top">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M8 3h8a2 2 0 012 2v14a2 2 0 01-2 2H8a2 2 0 01-2-2V5a2 2 0 012-2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span>
+          <h3>منشئ السيرة الذاتية <span class="tag">عربي وإنجليزي · قوالب متوافقة مع ATS</span></h3>
+        </div>
+        <p>اكتب سيرتك في نموذج بسيط، اختر قالبًا ولونًا وخطًا، وشاهد النتيجة مباشرة، ثم حمّلها PDF جاهزة للتقديم.</p>
+        <ul class="chips"><li>3 قوالب ATS</li><li>معاينة مباشرة</li><li>تحميل PDF</li><li>حفظ واسترجاع</li></ul>
+        <div class="actions">
+          <a class="btn solid sm" href="cv-builder.html">افتح الأداة</a>
+          <a class="btn outline sm" href="#" onclick="adawatiDownload('cv-builder.html','adawati-cv-builder.html',this);return false">نزّل النسخة الكاملة</a><a class="btn outline sm" href="guide-cv.html">الشرح الكامل</a>
+          <span class="file-size">ملف واحد يعمل بدون إنترنت · 11 كيلوبايت</span>
+        </div>
+      </article>
+
+      <article class="tool" style="--c:var(--pm)">
+        <div class="top">
+          <span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 9v11M14 9v11"/></svg></span>
+          <h3>إدارة المشاريع والمهام <span class="tag">لوحة كانبان · تقويم · تقارير</span></h3>
+        </div>
+        <p>نظّم أكثر من مشروع، اسحب المهام بين ثلاث حالات، تابع الأولويات والتأخير، وصدّر التقارير إلى Excel.</p>
+        <ul class="chips"><li>كانبان بالسحب</li><li>أولويات وتأخير</li><li>تقويم شهري</li><li>تصدير Excel</li></ul>
+        <div class="actions">
+          <a class="btn solid sm" href="project-manager.html">افتح الأداة</a>
+          <a class="btn outline sm" href="#" onclick="adawatiDownload('project-manager.html','adawati-project-manager.html',this);return false">نزّل النسخة الكاملة</a><a class="btn outline sm" href="guide-projects.html">الشرح الكامل</a>
+          <span class="file-size">ملف واحد يعمل بدون إنترنت · 1.1 ميجابايت</span>
+        </div>
+      </article>
+
+      <article class="tool" style="--c:var(--pdf)">
+        <div class="top">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
+          <h3>أدوات PDF <span class="tag">دمج · تقسيم · ترتيب · صور إلى PDF</span></h3>
+        </div>
+        <p>اجمع ملفات PDF في ملف واحد، قسّمها، رتّب الصفحات أو دوّرها، أو حوّل صورًا إلى PDF. الملفات لا تُرفع لأي موقع.</p>
+        <ul class="chips"><li>دمج وتقسيم</li><li>ترتيب وتدوير</li><li>استخراج صفحات</li><li>صور إلى PDF</li></ul>
+        <div class="actions">
+          <a class="btn solid sm" href="pdf-tools.html">افتح الأداة</a>
+          <a class="btn outline sm" href="#" onclick="adawatiDownload('pdf-tools.html','adawati-pdf-tools.html',this);return false">نزّل النسخة الكاملة</a><a class="btn outline sm" href="guide-pdf.html">الشرح الكامل</a>
+          <span class="file-size">ملف واحد يعمل بدون إنترنت · 2.2 ميجابايت</span>
+        </div>
+      </article>
+
+      <article class="tool" style="--c:var(--exp)">
+        <div class="top">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span>
+          <h3>مصروفاتي الشخصية <span class="tag">دخل ومصروف · حدود · أهداف</span></h3>
+        </div>
+        <p>سجّل دخلك ومصروفاتك، ضع حدودًا للفئات وأهدافًا للادخار، وتابع أرقامك برسوم واضحة. فيه قفل بكلمة سر.</p>
+        <ul class="chips"><li>حدود شهرية</li><li>أهداف ادخار</li><li>رسوم بيانية</li><li>تصدير Excel وCSV</li></ul>
+        <div class="actions">
+          <a class="btn solid sm" href="my-expenses.html">افتح الأداة</a>
+          <a class="btn outline sm" href="#" onclick="adawatiDownload('my-expenses.html','adawati-my-expenses.html',this);return false">نزّل النسخة الكاملة</a><a class="btn outline sm" href="guide-expenses.html">الشرح الكامل</a>
+          <span class="file-size">ملف واحد يعمل بدون إنترنت · 1.1 ميجابايت</span>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="guides"><div class="sec-head"><h2>الشروحات الكاملة</h2><p>لكل أداة صفحة شرح مفصل: كيف تبدأ، كل ميزة، نصائح، وأسئلة شائعة.</p></div>
+<div class="steps"><a class="step" style="text-decoration:none" href="guide-cv.html"><div class="n">1</div><h3>منشئ السيرة الذاتية</h3><p>اقرأ الشرح الكامل</p></a><a class="step" style="text-decoration:none" href="guide-projects.html"><div class="n">2</div><h3>إدارة المشاريع والمهام</h3><p>اقرأ الشرح الكامل</p></a><a class="step" style="text-decoration:none" href="guide-pdf.html"><div class="n">3</div><h3>أدوات PDF</h3><p>اقرأ الشرح الكامل</p></a><a class="step" style="text-decoration:none" href="guide-expenses.html"><div class="n">4</div><h3>مصروفاتي الشخصية</h3><p>اقرأ الشرح الكامل</p></a></div></section>
+
+  <section id="how">
+    <div class="sec-head">
+      <h2>كيف تستخدمها</h2>
+      <p>لا تحتاج تثبيت ولا إنشاء حساب. ثلاث خطوات فقط.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>افتح الأداة</h3><p>اضغط «افتح الأداة» من الموقع، أو نزّل الملف وافتحه من تطبيق الملفات باستخدام Chrome.</p></div>
+      <div class="step"><div class="n">2</div><h3>استخدمها مباشرة</h3><p>أدخل بياناتك واشتغل عادي. كل شيء يتم داخل متصفحك، ولا يُرسل أي شيء إلى أي خادم.</p></div>
+      <div class="step"><div class="n">3</div><h3>خد نسخة احتياطية</h3><p>بياناتك محفوظة في متصفح جهازك. استخدم زر النسخ الاحتياطي (JSON) من داخل كل أداة من وقت لآخر.</p></div>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <div class="panel">
+      <h2>الخصوصية</h2>
+      <p>الأدوات تعمل بالكامل على جهازك. لا يوجد حساب، ولا تتبّع، ولا رفع للملفات.</p>
+      <ul>
+        <li>ما تكتبه في أي أداة يُحفظ في ذاكرة متصفحك على نفس الجهاز، ولا يراه أحد غيرك.</li>
+        <li>ملفات PDF التي تفتحها في «أدوات PDF» تُعالج داخل الصفحة ولا تُرفع لأي موقع.</li>
+        <li>الموقع نفسه لا يجمع بيانات ولا يستخدم إعلانات أو أدوات تحليل.</li>
+        <li>مسح بيانات المتصفح يمسح بياناتك، لذلك استخدم النسخ الاحتياطي بانتظام.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="sec-head"><h2>أسئلة متكررة</h2></div>
+    <details><summary>هل الأدوات مجانية فعلًا؟</summary><p>نعم. لا يوجد اشتراك ولا نسخة مدفوعة. الموقع مستضاف على خدمة مجانية، والأدوات تعمل بدون أي تكلفة.</p></details>
+    <details><summary>ما الفرق بين فتح الأداة وتنزيلها؟</summary><p>الفتح من الموقع يحتاج إنترنت في أول تحميل للصفحة. النسخة التي تنزّلها ملف واحد مستقل يعمل على جهازك بدون إنترنت، ويمكنك الاحتفاظ به أو إرساله لنفسك.</p></details>
+    <details><summary>هل تعمل على الموبايل؟</summary><p>نعم، كل الأدوات مصممة للعمل على الموبايل والكمبيوتر. على أندرويد: نزّل الملف ثم افتحه من تطبيق «الملفات» باستخدام Chrome، وأضف الصفحة إلى الشاشة الرئيسية للوصول السريع.</p></details>
+    <details><summary>هل تُرفع بياناتي إلى الإنترنت؟</summary><p>لا. كل المعالجة والحفظ داخل المتصفح على جهازك. الاستثناء الوحيد أنك لو فتحت الأداة من الموقع فهي تحتاج الشبكة لتحميل الصفحة نفسها فقط.</p></details>
+    <details><summary>أين أجد بياناتي لو غيّرت الموبايل؟</summary><p>من داخل كل أداة يوجد «نسخة احتياطية / استرجاع» بصيغة JSON. احفظ الملف في مكان آمن، وفي الجهاز الجديد افتح نفس الأداة واسترجع الملف.</p></details>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <strong>أدواتي</strong>
+    <span>أدوات مجانية تعمل في المتصفح، بدون حساب.</span>
+    <span style="margin-inline-start:auto">آخر تحديث: 3 ديسمبر 2026</span>
+  </div>
+</footer>
+<script src="download.js"></script>
+
+</body>
+</html>
