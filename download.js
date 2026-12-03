@@ -17,3 +17,4 @@ async function adawatiDownload(page,outName,btn){
   }catch(e){btn.textContent='تعذّر التجهيز، تأكد من الإنترنت وحاول مرة أخرى';}
   setTimeout(()=>{btn.textContent=old;btn.classList.remove('dis')},4000);
 }
+(function(){var s=document.createElement('script');s.async=true;s.setAttribute('data-goatcounter','https://hekayat-tia-aser.goatcounter.com/count');s.src='https://gc.zgo.at/count.js';document.head.appendChild(s);function ev(n){try{if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:n,title:n,event:true});}}catch(e){}}document.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('a'):null;if(!a)return;var oc=a.getAttribute('onclick')||'';var h=a.getAttribute('href')||'';var m=oc.match(/adawatiDownload\('([^']+)'/);if(m){ev('download-'+m[1].replace('.html',''));return;}if(/^(cv-builder|project-manager|pdf-tools|my-expenses)\.html/.test(h)){ev('open-'+h.replace('.html',''));}},true);})();
