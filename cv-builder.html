@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>منشئ السيرة الذاتية | CV Builder</title>
+<style>
+:root{--c:#1f4e79}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#eef1f5;color:#222}
+header{background:#1f2937;color:#fff;padding:10px 14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+header h1{font-size:18px;margin:0;flex:1}
+button,select,input,textarea{font:inherit}
+button{background:#2563eb;color:#fff;border:0;border-radius:6px;padding:7px 12px;cursor:pointer}
+button.s{background:#4b5563}button.d{background:#dc2626;padding:3px 8px}
+main{display:flex;gap:12px;padding:12px;align-items:flex-start;flex-wrap:wrap}
+#form{flex:1 1 380px;max-width:560px;background:#fff;border-radius:8px;padding:12px}
+#prevwrap{flex:1 1 520px;overflow:auto}
+fieldset{border:1px solid #d1d5db;border-radius:6px;margin:0 0 10px;padding:8px}
+legend{font-weight:bold;padding:0 6px}
+label{display:block;font-size:13px;margin:4px 0 2px;color:#555}
+input,textarea,select{width:100%;padding:6px;border:1px solid #cbd5e1;border-radius:5px}
+textarea{min-height:60px}
+.row{display:flex;gap:6px}.row>*{flex:1}
+.item{border:1px dashed #bbb;border-radius:6px;padding:6px;margin:6px 0}
+#cv{background:#fff;width:210mm;min-height:297mm;padding:16mm;margin:0 auto;box-shadow:0 2px 8px #0003;font-size:11pt;line-height:1.45}
+#cv h1{margin:0;font-size:24pt;color:var(--c)}#cv .jt{font-size:13pt;color:#444;margin-bottom:4px}
+#cv .ct{font-size:10pt;color:#333;margin-bottom:8px}
+#cv h2{font-size:12pt;color:var(--c);border-bottom:2px solid var(--c);margin:12px 0 5px;padding-bottom:2px;text-transform:uppercase}
+#cv .e{margin-bottom:7px}#cv .eh{display:flex;justify-content:space-between;font-weight:bold}
+#cv .es{color:#444}#cv p{margin:2px 0;white-space:pre-line}
+#cv.t2 h1{text-align:center}#cv.t2 .jt,#cv.t2 .ct{text-align:center}
+#cv.t2 h2{border:0;background:var(--c);color:#fff;padding:2px 8px}
+#cv.t3{font-size:10pt;padding:12mm}#cv.t3 h1{font-size:20pt}#cv.t3 h2{border-bottom:1px solid #999;color:#000}
+@media(max-width:700px){#cv{transform:scale(.45);transform-origin:top right;margin:0;height:135mm;}#prevwrap{height:140mm}}
+@media print{body{background:#fff}header,#form{display:none}main{display:block;padding:0}#prevwrap{overflow:visible;height:auto}
+#cv{box-shadow:none;margin:0;min-height:0;width:auto;transform:none!important;height:auto!important;padding:0}@page{size:A4;margin:14mm}}
+</style></head><body>
+<header><h1 id="ttl">منشئ السيرة الذاتية</h1>
+<button class="s" onclick="toggleLang()" id="bLang">English</button>
+<button onclick="window.print()" id="bPdf">تحميل PDF</button>
+<button class="s" onclick="exportJson()" id="bExp">حفظ ملف</button>
+<button class="s" onclick="document.getElementById('imp').click()" id="bImp">فتح ملف</button>
+<button class="s" onclick="sample()" id="bSam">مثال</button>
+<input type="file" id="imp" accept=".json" hidden></header>
+<main><div id="form"></div><div id="prevwrap"><div id="cv"></div></div></main>
+<script>
+const T={ar:{ttl:'منشئ السيرة الذاتية',pdf:'تحميل PDF',exp:'حفظ ملف',imp:'فتح ملف',sam:'مثال',lang:'English',
+ look:'الشكل',tpl:'القالب',color:'اللون',font:'الخط',size:'حجم الخط',cvlang:'لغة السيرة',
+ pers:'البيانات الشخصية',name:'الاسم',title:'المسمى الوظيفي',email:'البريد',phone:'الهاتف',loc:'المدينة',link:'رابط',
+ sum:'نبذة',exp_:'الخبرات',edu:'التعليم',skills:'المهارات (مفصولة بفاصلة)',certs:'الشهادات',langs:'اللغات (مفصولة بفاصلة)',
+ add:'+ إضافة',del:'حذف',role:'المسمى',org:'الجهة',from:'من',to:'إلى',desc:'الوصف',deg:'الشهادة/المؤهل',tpls:['كلاسيكي','عناوين ملونة','مضغوط'],
+ h:{sum:'نبذة',exp:'الخبرات',edu:'التعليم',skills:'المهارات',certs:'الشهادات',langs:'اللغات'},saved:'يُحفظ تلقائياً في المتصفح'},
+en:{ttl:'CV Builder',pdf:'Download PDF',exp:'Save file',imp:'Open file',sam:'Sample',lang:'عربي',
+ look:'Look',tpl:'Template',color:'Color',font:'Font',size:'Font size',cvlang:'CV language',
+ pers:'Personal details',name:'Full name',title:'Job title',email:'Email',phone:'Phone',loc:'City',link:'Link',
+ sum:'Summary',exp_:'Experience',edu:'Education',skills:'Skills (comma separated)',certs:'Certificates',langs:'Languages (comma separated)',
+ add:'+ Add',del:'Delete',role:'Role',org:'Company',from:'From',to:'To',desc:'Description',deg:'Degree',tpls:['Classic','Colored headings','Compact'],
+ h:{sum:'Summary',exp:'Experience',edu:'Education',skills:'Skills',certs:'Certificates',langs:'Languages'},saved:'Auto-saved in this browser'}};
+const FONTS=['Tahoma','Arial','Times New Roman','Georgia','Verdana','Calibri','Segoe UI','Courier New'];
+const def=()=>({ui:'ar',cvl:'ar',tpl:0,color:'#1f4e79',font:'Tahoma',size:11,name:'',title:'',email:'',phone:'',loc:'',link:'',sum:'',exp:[],edu:[],certs:[],skills:'',langs:''});
+let S=Object.assign(def(),JSON.parse(localStorage.getItem('cv_data')||'{}'));
+const $=s=>document.querySelector(s);
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function save(){localStorage.setItem('cv_data',JSON.stringify(S))}
+function inp(k,l,tag){return `<label>${l}</label><${tag||'input'} data-k="${k}" ${tag?'':'value="'+esc(S[k])+'"'}>${tag?esc(S[k])+'</'+tag+'>':''}`}
+function list(k,fields){const t=T[S.ui];return S[k].map((it,i)=>`<div class="item">`+fields.map(([f,l,tag])=>
+ `<label>${l}</label><${tag||'input'} data-l="${k}" data-i="${i}" data-f="${f}" ${tag?'':'value="'+esc(it[f])+'"'}>${tag?esc(it[f])+'</'+tag+'>':''}`).join('')+
+ `<button class="d" data-del="${k}" data-i="${i}" style="margin-top:6px">${t.del}</button></div>`).join('')+`<button class="s" data-add="${k}">${t.add}</button>`}
+function renderForm(){const t=T[S.ui];const d=S.ui=='ar'?'rtl':'ltr';document.documentElement.dir=d;document.documentElement.lang=S.ui;
+ $('#ttl').textContent=t.ttl;$('#bPdf').textContent=t.pdf;$('#bExp').textContent=t.exp;$('#bImp').textContent=t.imp;$('#bSam').textContent=t.sam;$('#bLang').textContent=t.lang;
+ $('#form').innerHTML=`<fieldset><legend>${t.look}</legend><div class="row"><div><label>${t.tpl}</label><select data-k="tpl">${t.tpls.map((n,i)=>`<option value="${i}" ${S.tpl==i?'selected':''}>${n}</option>`).join('')}</select></div>
+ <div><label>${t.cvlang}</label><select data-k="cvl"><option value="ar" ${S.cvl=='ar'?'selected':''}>العربية</option><option value="en" ${S.cvl=='en'?'selected':''}>English</option></select></div></div>
+ <div class="row"><div><label>${t.color}</label><input type="color" data-k="color" value="${S.color}"></div>
+ <div><label>${t.font}</label><select data-k="font">${FONTS.map(f=>`<option ${S.font==f?'selected':''}>${f}</option>`).join('')}</select></div>
+ <div><label>${t.size}</label><input type="number" min="8" max="14" step="0.5" data-k="size" value="${S.size}"></div></div></fieldset>
+ <fieldset><legend>${t.pers}</legend>${inp('name',t.name)}${inp('title',t.title)}<div class="row"><div>${inp('email',t.email)}</div><div>${inp('phone',t.phone)}</div></div><div class="row"><div>${inp('loc',t.loc)}</div><div>${inp('link',t.link)}</div></div></fieldset>
+ <fieldset><legend>${t.sum}</legend>${inp('sum','','textarea')}</fieldset>
+ <fieldset><legend>${t.exp_}</legend>${list('exp',[['role',t.role],['org',t.org],['from',t.from],['to',t.to],['desc',t.desc,'textarea']])}</fieldset>
+ <fieldset><legend>${t.edu}</legend>${list('edu',[['role',t.deg],['org',t.org],['from',t.from],['to',t.to]])}</fieldset>
+ <fieldset><legend>${t.certs}</legend>${list('certs',[['role',t.certs],['org',t.org],['to',t.to]])}</fieldset>
+ <fieldset><legend>${t.skills}</legend>${inp('skills','','textarea')}</fieldset>
+ <fieldset><legend>${t.langs}</legend>${inp('langs','')}</fieldset><small>${t.saved}</small>`}
+function renderCV(){const t=T[S.cvl],c=$('#cv');c.dir=S.cvl=='ar'?'rtl':'ltr';c.className='t'+(+S.tpl+1);
+ c.style.setProperty('--c',S.color);c.style.fontFamily=`'${S.font}',Tahoma,Arial,sans-serif`;if(S.tpl!=2)c.style.fontSize=S.size+'pt';else c.style.fontSize=(S.size-1)+'pt';
+ const sec=(h,b)=>b?`<h2>${h}</h2>${b}`:'';
+ const ent=a=>a.map(e=>`<div class="e"><div class="eh"><span>${esc(e.role)}</span><span>${esc([e.from,e.to].filter(Boolean).join(' - '))}</span></div><div class="es">${esc(e.org)}</div>${e.desc?'<p>'+esc(e.desc)+'</p>':''}</div>`).join('');
+ const ct=[S.email,S.phone,S.loc,S.link].filter(Boolean).map(esc).join(' | ');
+ c.innerHTML=`<h1>${esc(S.name)||'&nbsp;'}</h1><div class="jt">${esc(S.title)}</div><div class="ct">${ct}</div>`+
+ sec(t.h.sum,S.sum?`<p>${esc(S.sum)}</p>`:'')+sec(t.h.exp,ent(S.exp))+sec(t.h.edu,ent(S.edu))+sec(t.h.certs,ent(S.certs))+
+ sec(t.h.skills,S.skills?`<p>${esc(S.skills)}</p>`:'')+sec(t.h.langs,S.langs?`<p>${esc(S.langs)}</p>`:'');
+ document.title=(S.name||'CV')+' - CV'}
+document.addEventListener('input',e=>{const x=e.target.dataset;if(x.k){S[x.k]=x.k=='size'?+e.target.value:e.target.value}
+ else if(x.l){S[x.l][x.i][x.f]=e.target.value}else return;save();renderCV()});
+document.addEventListener('change',e=>{if(e.target.dataset.k=='tpl'||e.target.dataset.k=='cvl')renderCV()});
+document.addEventListener('click',e=>{const x=e.target.dataset;if(x.add){S[x.add].push({role:'',org:'',from:'',to:'',desc:''});}else if(x.del){S[x.del].splice(+x.i,1)}else return;save();renderForm();renderCV()});
+function toggleLang(){S.ui=S.ui=='ar'?'en':'ar';save();renderForm();renderCV()}
+function exportJson(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='cv-data.json';a.click()}
+$('#imp').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(x=>{S=Object.assign(def(),JSON.parse(x));save();renderForm();renderCV()})};
+function sample(){S=Object.assign(def(),{name:'اسم المثال',title:'مشرف سباحة',email:'name@example.com',phone:'01000000000',loc:'الإسكندرية',sum:'خبرة طويلة في الإنقاذ وتدريب السباحة.',
+ exp:[{role:'مشرف عام',org:'شركة مثال',from:'2020',to:'2024',desc:'إدارة فريق المنقذين.\nتدريب العاملين.'}],edu:[{role:'دبلوم فني صناعي',org:'',from:'',to:'',desc:''}],certs:[],skills:'الإنقاذ، الإسعافات الأولية، إدارة الفرق',langs:'العربية، English'});save();renderForm();renderCV()}
+renderForm();renderCV();
+</script></body></html>
