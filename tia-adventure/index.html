@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#ff8a00"><title>مغامرة تيا | حكايات تيا وآسر</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;background:linear-gradient(180deg,#8fd3ff,#ffe9a8 60%,#ffc6dd);min-height:100vh;display:flex;justify-content:center;color:#3b2a1a}
+#app{width:100%;max-width:560px;min-height:100vh;display:flex;flex-direction:column;padding:12px;gap:12px}
+#top{display:flex;justify-content:space-between;align-items:center}
+h1{margin:0;font-size:22px;background:#fff;border-radius:20px;padding:6px 16px;color:#e8573b;box-shadow:0 4px 0 #f3b4a6}
+.pill{background:#fff;border-radius:20px;padding:6px 14px;font-size:22px;font-weight:800;display:flex;align-items:center;gap:6px;box-shadow:0 4px 0 #e6d9b0;border:0;color:#3b2a1a}
+svg.i{width:26px;height:26px}
+#dots{display:flex;gap:8px;justify-content:center}
+#dots i{width:16px;height:16px;border-radius:50%;background:#fff;opacity:.7;border:3px solid #fff}
+#dots i.on{background:#ff8a00;opacity:1}
+#dots i.done{background:#5fcf6b;opacity:1}
+#pic{border-radius:26px;border:6px solid #fff;box-shadow:0 8px 0 rgba(0,0,0,.12);overflow:hidden;aspect-ratio:16/9;background:#fff}
+#pic img{width:100%;height:100%;object-fit:cover;display:block;animation:zoom 9s ease-in-out infinite alternate}
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.08)}}
+#text{background:#fff;border-radius:24px;padding:16px 18px;font-size:23px;line-height:1.65;border-bottom:6px solid #ffd27a;min-height:112px}
+#text b{color:#e8573b}
+#choices{display:flex;flex-direction:column;gap:12px}
+button.c{font:inherit;font-size:25px;font-weight:800;border:0;border-radius:24px;padding:18px 12px;cursor:pointer;color:#fff;background:#ff8a00;box-shadow:0 6px 0 #c06400}
+button.c.g{background:#3fbf5a;box-shadow:0 6px 0 #2a8c3f}
+button.c.p{background:#ec5fa3;box-shadow:0 6px 0 #b13a79}
+button.c:active{transform:translateY(5px);box-shadow:0 1px 0 rgba(0,0,0,.2)}
+.pop{animation:pop .5s}
+@keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+#end{display:none;text-align:center}
+.big{display:flex;justify-content:center;gap:6px}
+.big svg{width:54px;height:54px}
+</style></head><body>
+<div id="app">
+ <div id="top">
+  <button class="pill" id="snd" aria-label="الصوت"><svg class="i" viewBox="0 0 24 24" fill="#3b2a1a"><path d="M3 9v6h4l5 4V5L7 9H3z"/><path id="wave" d="M15 8a5 5 0 010 8M17.5 5.5a9 9 0 010 13" stroke="#3b2a1a" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+  <h1>مغامرة تيا</h1>
+  <div class="pill" id="stars"><svg class="i" viewBox="0 0 24 24"><path fill="#ffb300" d="M12 2l3 7 7.5.6-5.7 4.9 1.8 7.4L12 18l-6.6 3.9 1.8-7.4L1.5 9.6 9 9z"/></svg><span id="n">0</span></div>
+ </div>
+ <div id="dots"></div>
+ <div id="pic"><img id="img" alt=""></div>
+ <div id="text"></div>
+ <div id="choices"></div>
+</div>
+<script>
+const star='<svg viewBox="0 0 24 24"><path fill="#ffb300" d="M12 2l3 7 7.5.6-5.7 4.9 1.8 7.4L12 18l-6.6 3.9 1.8-7.4L1.5 9.6 9 9z"/></svg>';
+// Narration audio: audio/<key>.mp3 if the file exists, otherwise the phone's Arabic voice.
+const SC=[
+{k:'park',img:'park',t:'تيا وعروستها راحوا الحديقة. عم الآيس كريم شاف تيا وقال: <b>"صباح الخير يا تيا!"</b> نقوله إيه؟',
+ ch:[['صباح النور يا عمو','g',1,'ok'],['منردش عليه','p',0,'no']],
+ ok:'برافو يا تيا! الرد بأدب حاجة حلوة. عم الآيس كريم ضحك وقال لها: "في جنينة جنبنا فيها مفاجأة، دوري على السهم الأخضر".',
+ no:'لأ يا تيا، لما حد يسلم علينا بنرد بأدب. نجرب تاني؟'},
+{k:'garden',img:'garden',t:'في الجنينة صحاب تيا لقوا <b>سهم أخضر</b> وسط الورد. فيه ورد جميل قدامنا. نعمل إيه؟',
+ ch:[['نمشي مع السهم الأخضر','g',1,'ok'],['نقطف كل الورد','p',0,'no']],
+ ok:'السهم وصّلنا لباب المزرعة! والورد فضل مكانه عشان كل الناس تستمتع بيه.',
+ no:'الورد بيحلّي الجنينة لكل الناس. نسيبه مكانه ونمشي مع السهم. نجرب تاني؟'},
+{k:'farm',img:'farm',t:'في المزرعة كتاكيت صغيرة. واحد منهم مش موجود! بنسمع <b>"بيب بيب"</b> بعيد. نلاقيه إزاي؟',
+ ch:[['نمشي براحة ونسمع كويس','g',1,'ok'],['نزعق ونجري','p',0,'no']],
+ ok:'لقينا الكتكوت الصغير وراء القش! رجّعناه لماما فرخة وهو قال "بيب بيب" شكراً.',
+ no:'لو زعقنا هنخوّفه ويجري أكتر. نمشي براحة ونسمع. نجرب تاني؟'},
+{k:'bike',img:'bike',t:'عمر معاه عجلة صفرا حلوة وبيقول لتيا: <b>"تعالي جرّبي!"</b> تيا شوية خايفة. تعمل إيه؟',
+ ch:[['أجرب وعمر ماسك العجلة','g',1,'ok'],['مش هجرب أبداً','p',0,'no']],
+ ok:'تيا جربت وعمر كان جنبها طول الوقت. هي شجاعة وصاحبها ساعدها!',
+ no:'مفيش مشكلة نخاف شوية، بس لما صاحبنا بيساعدنا بنقدر! نجرب تاني؟'},
+{k:'beach',img:'beach',t:'على الشاطئ بابا بيلمّ الزبالة في الكيس الأسود. تيا وآسر شافوه. نساعده؟',
+ ch:[['أيوه نساعد بابا','g',1,'ok'],['لأ، هلعب بس','p',0,'no']],
+ ok:'تيا وآسر ساعدوا بابا والشاطئ بقى نضيف ولمّان! كل الناس فرحت.',
+ no:'لما نساعد بيبقى الشاطئ أحلى لينا كلنا. نساعد بابا؟'}
+];
+const END='برافو يا تيا! ساعدتي ناس كتير النهارده. إنتي شجاعة وطيبة وبتتصرفي صح.';
+const S={i:0,stars:0,muted:false,a:null};
+const $=id=>document.getElementById(id);
+function stop(){if(S.a){S.a.pause();S.a=null}if(window.speechSynthesis)speechSynthesis.cancel()}
+function tts(t){if(S.muted||!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,''));u.lang='ar-EG';u.rate=.85;u.pitch=1.25;speechSynthesis.speak(u)}
+function say(key,text){stop();if(S.muted)return;const a=new Audio(''+key+'.mp3');S.a=a;a.onerror=()=>{S.a=null;tts(text)};a.play().catch(()=>{});}
+function cheer(){stop();if(S.muted)return;const a=new Audio('pr_'+Math.floor(Math.random()*8)+'.mp3');a.play().catch(()=>{});}
+function again(){stop();if(S.muted)return;const a=new Audio('tr_'+Math.floor(Math.random()*4)+'.mp3');a.play().catch(()=>{});}
+function dots(){$('dots').innerHTML=SC.map((_,j)=>'<i class="'+(j<S.i?'done':j==S.i?'on':'')+'"></i>').join('')}
+function setText(h){$('text').innerHTML=h}
+function setCh(list){const c=$('choices');c.innerHTML='';list.forEach(([l,cls,fn])=>{const b=document.createElement('button');b.className='c '+cls;b.textContent=l;b.onclick=fn;c.appendChild(b)})}
+function show(){const s=SC[S.i];dots();$('img').src=''+s.img+'.jpg';setText(s.t);
+ setCh(s.ch.map(([l,cls,gain,res])=>[l,cls,()=>pick(s,gain,res)]));setTimeout(()=>say('n_'+s.k,s.t),150)}
+function pick(s,gain,res){
+ if(gain){S.stars+=gain;$('n').textContent=S.stars;$('stars').classList.remove('pop');void $('stars').offsetWidth;$('stars').classList.add('pop');
+  setText(s.ok);cheer();setCh([[S.i==SC.length-1?'يلا نشوف النهاية':'كمّل المغامرة','g',()=>{S.i++;S.i>=SC.length?finish():show()}]]);
+  setTimeout(()=>{if(!S.muted){const a=new Audio('o_'+s.k+'.mp3');a.onerror=()=>tts(s.ok);setTimeout(()=>a.play().catch(()=>{}),1100);S.a=a}},0)}
+ else{setText(s[res]);again();setCh([['نجرب تاني','g',()=>show()]]);}
+}
+function finish(){stop();dots();$('img').src='beach.jpg';
+ let st='';for(let j=0;j<S.stars;j++)st+=star;
+ setText('<div class="big pop">'+st+'</div><div style="margin-top:8px">'+END+'</div>');
+ setCh([['العب تاني','g',()=>{S.i=0;S.stars=0;$('n').textContent=0;show()}]]);setTimeout(()=>say('n_end',END),150)}
+$('snd').onclick=()=>{S.muted=!S.muted;$('wave').style.display=S.muted?'none':'';if(S.muted)stop();else say('n_'+(SC[S.i]||{k:'end'}).k,'')};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+show();
+</script></body></html>
