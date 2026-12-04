@@ -121,7 +121,7 @@ footer strong{color:var(--ink)}
       أدواتي
     </a>
     <nav>
-      <a href="#tools">الأدوات</a>
+      <a href="#about">عن الموقع</a><a href="#tools">الأدوات</a>
       <a href="#guides">الشروحات</a><a href="guide-swimming.html">السباحة</a><a href="episodes.html">الحلقات</a><a href="#how">كيف تستخدمها</a>
       <a href="#privacy">الخصوصية</a>
       <a href="#faq">أسئلة</a>
@@ -129,7 +129,22 @@ footer strong{color:var(--ink)}
   </div>
 </header>
 
-<main class="wrap">
+<main class="wrap"><section id="about" class="about"><style>
+.about{margin:18px 0 8px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,28px)}
+.about h2{margin:0 0 4px;font-size:clamp(22px,3.2vw,30px)}.about .sub{margin:0 0 16px;color:var(--muted);font-size:15px}
+.ab-row{display:flex;gap:14px;align-items:center;margin:12px 0;padding:10px;border-radius:16px;background:#f5f8fc}
+.ab-row.tia{background:#fff3f6}
+.ab-row img{width:96px;height:96px;border-radius:50%;object-fit:cover;flex:0 0 auto;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.ab-b{flex:1;min-width:0}.ab-b b{font-size:15px;color:var(--navy)}.ab-b p{margin:2px 0 8px;font-size:16px;line-height:1.7}
+.ab-b audio{width:100%;max-width:380px;height:36px}
+.ab-all{margin-top:6px}
+@media(max-width:520px){.ab-row img{width:70px;height:70px}}
+</style>
+<h2>عن الموقع</h2><p class="sub">بابا محمد وتيا بيعرّفوكم بالموقع. اضغطوا تشغيل وسمعوهم.</p>
+<div class="ab-row baba"><img src="about-family.jpg" alt="بابا محمد" loading="lazy"><div class="ab-b"><b>بابا محمد</b><p>أهلاً بيكم في موقعنا! أنا بابا محمد.</p><audio controls controlsList="nodownload noplaybackrate" preload="none" src="about_1.mp3"></audio></div></div><div class="ab-row tia"><img src="about-tia.jpg" alt="تيا" loading="lazy"><div class="ab-b"><b>تيا</b><p>وأنا تيا! ده موقع حكايات تيا وآسر.</p><audio controls controlsList="nodownload noplaybackrate" preload="none" src="about_2.mp3"></audio></div></div><div class="ab-row baba"><img src="about-family.jpg" alt="بابا محمد" loading="lazy"><div class="ab-b"><b>بابا محمد</b><p>هنا هتلاقوا حكايات للأطفال، دينية وعلمية، ومغامرات تيا وأصحابها.</p><audio controls controlsList="nodownload noplaybackrate" preload="none" src="about_3.mp3"></audio></div></div><div class="ab-row tia"><img src="about-tia.jpg" alt="تيا" loading="lazy"><div class="ab-b"><b>تيا</b><p>وفيه فيديوهات بتعلمنا السباحة خطوة خطوة.</p><audio controls controlsList="nodownload noplaybackrate" preload="none" src="about_4.mp3"></audio></div></div><div class="ab-row baba"><img src="about-beach.jpg" alt="بابا محمد" loading="lazy"><div class="ab-b"><b>بابا محمد</b><p>وكمان أدوات بسيطة ومجانية للسيرة الذاتية والمصروفات والمشاريع وملفات PDF، وكلها بتشتغل في المتصفح.</p><audio controls controlsList="nodownload noplaybackrate" preload="none" src="about_5.mp3"></audio></div></div><div class="ab-row tia"><img src="about-tia.jpg" alt="تيا" loading="lazy"><div class="ab-b"><b>تيا</b><p>دوس على أي حلقة وشغّلها، ويلا نتعلم ونلعب مع بعض!</p><audio controls controlsList="nodownload noplaybackrate" preload="none" src="about_6.mp3"></audio></div></div><div class="ab-row baba"><img src="about-family.jpg" alt="بابا محمد" loading="lazy"><div class="ab-b"><b>بابا محمد</b><p>وفي السباحة، افتكروا: دايماً جنب منقذ.</p><audio controls controlsList="nodownload noplaybackrate" preload="none" src="about_7.mp3"></audio></div></div>
+<button class="btn solid ab-all" style="--c:#1b7fb8" onclick="var a=[...document.querySelectorAll('#about audio')],i=0;function n(){if(i<a.length){a[i].onended=function(){i++;n()};a[i].play()}}n()">تشغيل الكل بالترتيب</button>
+</section>
+
 
   <div class="hero">
     <div class="hero-inner">
@@ -237,7 +252,7 @@ footer strong{color:var(--ink)}
         <li>ما تكتبه في أي أداة يُحفظ في ذاكرة متصفحك على نفس الجهاز، ولا يراه أحد غيرك.</li>
         <li>ملفات PDF التي تفتحها في «أدوات PDF» تُعالج داخل الصفحة ولا تُرفع لأي موقع.</li>
         <li>ما تكتبه في الأدوات لا يُرسل لأي جهة. الموقع يستخدم عدّاد زيارات بسيطًا بدون كوكيز (GoatCounter) يحسب عدد زيارات الصفحات والضغط على «افتح الأداة» و«نزّل نسخة»، وبدون أي بيانات شخصية. من يفتح الأداة مباشرة أو يستخدم نسخة منزّلة لا يُحسب.</li>
-        <li>الموقع يعرض إعلانات من Google AdSense. قد تستخدم Google وشركاؤها ملفات تعريف الارتباط (كوكيز) لعرض الإعلانات، ويمكنك التحكم في ذلك من <a href="https://adssettings.google.com" rel="noopener">إعدادات إعلانات Google</a>. الإعلانات تظهر في صفحات الموقع فقط، وليس داخل الأدوات نفسها.</li>
+        <li>الموقع يعرض إعلانات من Google AdSense وإعلان بانر من Adsterra (على صفحات شرح الأدوات الأربع فقط). قد تستخدم Google وشركاؤها ملفات تعريف الارتباط (كوكيز) لعرض الإعلانات، ويمكنك التحكم في ذلك من <a href="https://adssettings.google.com" rel="noopener">إعدادات إعلانات Google</a>. الإعلانات تظهر في صفحات الموقع فقط، وليس داخل الأدوات نفسها، ولا في صفحة الحلقات.</li>
         <li>مسح بيانات المتصفح يمسح بياناتك، لذلك استخدم النسخ الاحتياطي بانتظام.</li>
       </ul>
     </div>
