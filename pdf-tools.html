@@ -90,4 +90,16 @@ $('#igo').onclick=async()=>{if(!imgs.length)return msg('اختر صوراً',1);
   if($('#isz').value=='orig'){o.addPage([im.width,im.height]).drawImage(im,{x:0,y:0,width:im.width,height:im.height})}
   else{const W=595.28,H=841.89,m=24,s=Math.min((W-2*m)/im.width,(H-2*m)/im.height),w=im.width*s,h=im.height*s;o.addPage([W,H]).drawImage(im,{x:(W-w)/2,y:(H-h)/2,width:w,height:h})}}
  dl(await o.save(),'images.pdf');msg('تم إنشاء PDF من '+imgs.length+' صورة')}catch(e){msg('خطأ: '+e.message,1)}};
-</script></body></html>
+</script><section id="tool-info" style="max-width:900px;margin:26px auto 40px;padding:0 16px;direction:rtl;text-align:right;font-family:'Segoe UI','Noto Naskh Arabic',Tahoma,Arial,sans-serif;line-height:1.85;color:#111827">
+<div style="background:#fff;border:1px solid #e3e8ef;border-radius:18px;padding:22px">
+<h2 style="margin:0 0 12px;font-size:22px">إيه هي الأداة دي؟</h2>
+<p style="margin:0 0 12px;font-size:15.5px;color:#243447">أدوات PDF هنا بتشتغل جوه المتصفح: تدمج أكتر من ملف في ملف واحد، ترتب الصفحات، أو تحذف صفحات مش محتاجها — من غير ما ترفع ملفاتك لأي موقع.</p>
+<p style="margin:0 0 12px;font-size:15.5px;color:#243447">ده مهم لو الملفات فيها بيانات شخصية أو مستندات شغل: الملف بيتقرأ ويتعدل على جهازك، والناتج بيتنزّل على طول.</p>
+<p style="margin:0 0 12px;font-size:15.5px;color:#243447">الحد العملي لحجم الملفات بيعتمد على ذاكرة جهازك ومتصفحك؛ الملفات الكبيرة جدًا (مئات الميجابايت) ممكن تبطّأ الصفحة. ولو الملف محمي بكلمة سر، شيل الحماية الأول من قارئ PDF.</p>
+<h3 style="margin:18px 0 8px;font-size:18px">أسئلة شائعة</h3>
+<details style="background:#fbfcfe;border:1px solid #e3e8ef;border-radius:12px;padding:12px 14px;margin-bottom:8px"><summary style="cursor:pointer;font-weight:600;font-size:15px">الملفات بتترفع على سيرفر؟</summary><p style="margin:8px 0 0;font-size:14.5px;color:#374151">لأ. كل المعالجة محلية داخل الصفحة.</p></details>
+<details style="background:#fbfcfe;border:1px solid #e3e8ef;border-radius:12px;padding:12px 14px;margin-bottom:8px"><summary style="cursor:pointer;font-weight:600;font-size:15px">هل بيحافظ على جودة الصفحات؟</summary><p style="margin:8px 0 0;font-size:14.5px;color:#374151">بيتعامل مع الصفحات نفسها، مفيش ضغط إضافي على النصوص أو الصور.</p></details>
+<details style="background:#fbfcfe;border:1px solid #e3e8ef;border-radius:12px;padding:12px 14px;margin-bottom:8px"><summary style="cursor:pointer;font-weight:600;font-size:15px">ممكن أرجع الملف الأصلي بعد الحذف؟</summary><p style="margin:8px 0 0;font-size:14.5px;color:#374151">احتفظ بنسخة من الأصل قبل أي تعديل — الأداة مش بتعمل نسخة احتياطية تلقائية.</p></details>
+<p style="margin:14px 0 0;font-size:14px"><a href="index.html" style="color:#0b1f3a">كل الأدوات</a> · <a href="privacy.html" style="color:#0b1f3a">سياسة الخصوصية</a> · <a href="contact.html" style="color:#0b1f3a">تواصل معنا</a></p>
+</div></section>
+</body></html>
