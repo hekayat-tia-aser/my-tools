@@ -95,4 +95,16 @@ $('#pset').onclick=async()=>{if($('#pw').value.length<4)return $('#pm').textCont
 $('#poff').onclick=async()=>{KEY=null;await save();$('#pm').textContent='أُلغي التشفير'};
 $('#wipe').onclick=()=>{if(confirm('مسح كل البيانات نهائياً؟')){localStorage.removeItem('fin_data');localStorage.removeItem('fin_enc');D=defD();KEY=null;render()}};
 init();
-</script></body></html>
+</script><section id="tool-info" style="max-width:900px;margin:26px auto 40px;padding:0 16px;direction:rtl;text-align:right;font-family:'Segoe UI','Noto Naskh Arabic',Tahoma,Arial,sans-serif;line-height:1.85;color:#111827">
+<div style="background:#fff;border:1px solid #e3e8ef;border-radius:18px;padding:22px">
+<h2 style="margin:0 0 12px;font-size:22px">إيه هي الأداة دي؟</h2>
+<p style="margin:0 0 12px;font-size:15.5px;color:#243447">حساب مصروفات شخصية بسيط: تسجّل الدخل والمصروفات بالفئة والتاريخ، وتشوف الإجماليات والفرق بينهم، عشان تعرف فلوسك رايحة فين بدل التخمين.</p>
+<p style="margin:0 0 12px;font-size:15.5px;color:#243447">فيه خيار تشفير محلي بكلمة سر: لو فعّلته، البيانات بتتحفظ مشفّرة في متصفحك، ومحدش يقدر يقراها من غير الكلمة — بس خد بالك، لو نسيت الكلمة مش هتقدر تستعيد البيانات.</p>
+<p style="margin:0 0 12px;font-size:15.5px;color:#243447">صدّر نسخة احتياطية (JSON) قبل أي مسح للمتصفح، وقارن مصروفات شهر بشهر عشان تلاقي البند اللي بياكل الميزانية.</p>
+<h3 style="margin:18px 0 8px;font-size:18px">أسئلة شائعة</h3>
+<details style="background:#fbfcfe;border:1px solid #e3e8ef;border-radius:12px;padding:12px 14px;margin-bottom:8px"><summary style="cursor:pointer;font-weight:600;font-size:15px">هل البيانات بتتبعت لأي جهة؟</summary><p style="margin:8px 0 0;font-size:14.5px;color:#374151">لأ، كل شيء على جهازك، ومفيش ربط بحساب بنك.</p></details>
+<details style="background:#fbfcfe;border:1px solid #e3e8ef;border-radius:12px;padding:12px 14px;margin-bottom:8px"><summary style="cursor:pointer;font-weight:600;font-size:15px">ينفع أستخدمها على الموبايل؟</summary><p style="margin:8px 0 0;font-size:14.5px;color:#374151">أيوه، الصفحة متوافقة مع الموبايل، والبيانات محفوظة في متصفح نفس الجهاز.</p></details>
+<details style="background:#fbfcfe;border:1px solid #e3e8ef;border-radius:12px;padding:12px 14px;margin-bottom:8px"><summary style="cursor:pointer;font-weight:600;font-size:15px">التشفير بيحمي من إيه؟</summary><p style="margin:8px 0 0;font-size:14.5px;color:#374151">بيحمي الملف المحفوظ لو حد فتح متصفحك، لكنه مش بديل عن قفل الشاشة ولا عن نسخة احتياطية.</p></details>
+<p style="margin:14px 0 0;font-size:14px"><a href="index.html" style="color:#0b1f3a">كل الأدوات</a> · <a href="privacy.html" style="color:#0b1f3a">سياسة الخصوصية</a> · <a href="contact.html" style="color:#0b1f3a">تواصل معنا</a></p>
+</div></section>
+</body></html>
