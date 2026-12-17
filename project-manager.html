@@ -101,4 +101,16 @@ $('#xx').onclick=()=>{const wb=XLSX.utils.book_new();XLSX.utils.book_append_shee
 $('#xc').onclick=()=>dl('tasks.csv',new Blob(['\ufeff'+XLSX.utils.sheet_to_csv(XLSX.utils.json_to_sheet(rows()))],{type:'text/csv'}));
 $('#imp').onchange=e=>e.target.files[0].text().then(x=>{const j=JSON.parse(x);if(j.projects&&j.tasks){D=j;save();$('#xd').close();renderAll()}else alert('ملف غير صالح')});
 renderAll();
-</script></body></html>
+</script><section id="tool-info" style="max-width:900px;margin:26px auto 40px;padding:0 16px;direction:rtl;text-align:right;font-family:'Segoe UI','Noto Naskh Arabic',Tahoma,Arial,sans-serif;line-height:1.85;color:#111827">
+<div style="background:#fff;border:1px solid #e3e8ef;border-radius:18px;padding:22px">
+<h2 style="margin:0 0 12px;font-size:22px">إيه هي الأداة دي؟</h2>
+<p style="margin:0 0 12px;font-size:15.5px;color:#243447">أداة بسيطة لإدارة المشاريع والمهام: تعمل مشروع، تضيف فيه مهام، تحدد حالة كل مهمة (معلقة / شغال عليها / خلصت)، وتتابع نسبة الإنجاز من غير ما تفتح حساب على أي منصة.</p>
+<p style="margin:0 0 12px;font-size:15.5px;color:#243447">تقدر تصدّر شغلك Excel أو CSV لو محتاج تبعته لزميل أو مدير، وتصدّر نسخة JSON كاملة تقدر ترجع تستوردها بعدين على نفس الجهاز أو جهاز تاني.</p>
+<p style="margin:0 0 12px;font-size:15.5px;color:#243447">البيانات محفوظة في ذاكرة المتصفح، يعني مسح بيانات المتصفح بيمسح الشغل — صدّر نسخة احتياطية قبل أي تحديث للنظام أو تغيير جهاز.</p>
+<h3 style="margin:18px 0 8px;font-size:18px">أسئلة شائعة</h3>
+<details style="background:#fbfcfe;border:1px solid #e3e8ef;border-radius:12px;padding:12px 14px;margin-bottom:8px"><summary style="cursor:pointer;font-weight:600;font-size:15px">هل ممكن أستخدمها مع فريق؟</summary><p style="margin:8px 0 0;font-size:14.5px;color:#374151">الأداة لجهاز واحد. لو محتاج مشاركة، صدّر CSV وابعته، أو استخدم أداة سحابية للمشاركة الحقيقية.</p></details>
+<details style="background:#fbfcfe;border:1px solid #e3e8ef;border-radius:12px;padding:12px 14px;margin-bottom:8px"><summary style="cursor:pointer;font-weight:600;font-size:15px">فين بياناتي بالظبط؟</summary><p style="margin:8px 0 0;font-size:14.5px;color:#374151">في ذاكرة المتصفح (localStorage) على جهازك، ومش بتتبعت لأي خادم.</p></details>
+<details style="background:#fbfcfe;border:1px solid #e3e8ef;border-radius:12px;padding:12px 14px;margin-bottom:8px"><summary style="cursor:pointer;font-weight:600;font-size:15px">إيه الفرق بينها وبين تطبيق مهام كبير؟</summary><p style="margin:8px 0 0;font-size:14.5px;color:#374151">هي أخف وأسرع ومفيش تسجيل ولا إعلانات، بس مفيش تعاون لحظي ولا إشعارات.</p></details>
+<p style="margin:14px 0 0;font-size:14px"><a href="index.html" style="color:#0b1f3a">كل الأدوات</a> · <a href="privacy.html" style="color:#0b1f3a">سياسة الخصوصية</a> · <a href="contact.html" style="color:#0b1f3a">تواصل معنا</a></p>
+</div></section>
+</body></html>
